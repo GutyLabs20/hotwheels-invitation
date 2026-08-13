@@ -1,0 +1,2065 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>🏎️ Hot Wheels - 2 Años</title>
+    <style>
+        /* ============================================================
+           RESET Y FONDO - Compatible con todos los navegadores
+           ============================================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            min-height: -webkit-fill-available;
+            display: -webkit-box;
+            display: -webkit-flex;
+            display: -ms-flexbox;
+            display: flex;
+            -webkit-box-pack: center;
+            -webkit-justify-content: center;
+            -ms-flex-pack: center;
+            justify-content: center;
+            -webkit-box-align: center;
+            -webkit-align-items: center;
+            -ms-flex-align: center;
+            align-items: center;
+            background: #0a0a0a;
+            font-family: 'Arial Black', 'Impact', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            padding: 12px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 20% 80%, rgba(255, 68, 0, 0.10) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(255, 200, 0, 0.06) 0%, transparent 50%),
+                repeating-linear-gradient(90deg,
+                    transparent 0px,
+                    transparent 80px,
+                    rgba(255, 255, 255, 0.01) 80px,
+                    rgba(255, 255, 255, 0.01) 81px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ============================================================
+           CONTENEDOR PRINCIPAL
+           ============================================================ */
+        .game-container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 650px;
+            background: -webkit-linear-gradient(180deg, #1a1a2e, #16213e, #0f3460);
+            background: -moz-linear-gradient(180deg, #1a1a2e, #16213e, #0f3460);
+            background: -o-linear-gradient(180deg, #1a1a2e, #16213e, #0f3460);
+            background: linear-gradient(180deg, #1a1a2e, #16213e, #0f3460);
+            border-radius: 30px;
+            padding: 16px 18px 18px;
+            border: 3px solid #ff6600;
+            -webkit-box-shadow: 0 20px 60px rgba(255, 102, 0, 0.2), inset 0 0 60px rgba(255, 102, 0, 0.05);
+            box-shadow: 0 20px 60px rgba(255, 102, 0, 0.2), inset 0 0 60px rgba(255, 102, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .game-container::before {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            border-radius: 32px;
+            background: -webkit-linear-gradient(135deg, #ff6600, #ffcc00, #ff3300, #ff6600);
+            background: -moz-linear-gradient(135deg, #ff6600, #ffcc00, #ff3300, #ff6600);
+            background: -o-linear-gradient(135deg, #ff6600, #ffcc00, #ff3300, #ff6600);
+            background: linear-gradient(135deg, #ff6600, #ffcc00, #ff3300, #ff6600);
+            background-size: 300% 300%;
+            -webkit-animation: neonBorder 3s ease-in-out infinite;
+            -moz-animation: neonBorder 3s ease-in-out infinite;
+            -o-animation: neonBorder 3s ease-in-out infinite;
+            animation: neonBorder 3s ease-in-out infinite;
+            z-index: -1;
+            -webkit-filter: blur(4px);
+            filter: blur(4px);
+            opacity: 0.6;
+        }
+
+        @-webkit-keyframes neonBorder {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        @-moz-keyframes neonBorder {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        @keyframes neonBorder {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* ============================================================
+           HEADER
+           ============================================================ */
+        .game-header {
+            display: -webkit-box;
+            display: -webkit-flex;
+            display: -ms-flexbox;
+            display: flex;
+            -webkit-box-pack: justify;
+            -webkit-justify-content: space-between;
+            -ms-flex-pack: justify;
+            justify-content: space-between;
+            -webkit-box-align: center;
+            -webkit-align-items: center;
+            -ms-flex-align: center;
+            align-items: center;
+            margin-bottom: 10px;
+            padding: 0 2px;
+            position: relative;
+            z-index: 2;
+            -webkit-flex-wrap: wrap;
+            -ms-flex-wrap: wrap;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+
+        .logo-hotwheels {
+            display: -webkit-box;
+            display: -webkit-flex;
+            display: -ms-flexbox;
+            display: flex;
+            -webkit-box-align: center;
+            -webkit-align-items: center;
+            -ms-flex-align: center;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .logo-hotwheels .logo-icon {
+            font-size: 1.6rem;
+            -webkit-filter: drop-shadow(0 0 20px rgba(255, 100, 0, 0.4));
+            filter: drop-shadow(0 0 20px rgba(255, 100, 0, 0.4));
+            -webkit-animation: logoPulse 2s ease-in-out infinite;
+            -moz-animation: logoPulse 2s ease-in-out infinite;
+            -o-animation: logoPulse 2s ease-in-out infinite;
+            animation: logoPulse 2s ease-in-out infinite;
+            -webkit-transform: scaleX(-1);
+            -moz-transform: scaleX(-1);
+            -ms-transform: scaleX(-1);
+            -o-transform: scaleX(-1);
+            transform: scaleX(-1);
+        }
+
+        @-webkit-keyframes logoPulse {
+            0%, 100% { -webkit-transform: scaleX(-1) scale(1); transform: scaleX(-1) scale(1); }
+            50% { -webkit-transform: scaleX(-1) scale(1.05); transform: scaleX(-1) scale(1.05); }
+        }
+        @keyframes logoPulse {
+            0%, 100% { -webkit-transform: scaleX(-1) scale(1); -moz-transform: scaleX(-1) scale(1); -ms-transform: scaleX(-1) scale(1); -o-transform: scaleX(-1) scale(1); transform: scaleX(-1) scale(1); }
+            50% { -webkit-transform: scaleX(-1) scale(1.05); -moz-transform: scaleX(-1) scale(1.05); -ms-transform: scaleX(-1) scale(1.05); -o-transform: scaleX(-1) scale(1.05); transform: scaleX(-1) scale(1.05); }
+        }
+
+        .logo-hotwheels .logo-text {
+            display: -webkit-box;
+            display: -webkit-flex;
+            display: -ms-flexbox;
+            display: flex;
+            -webkit-box-orient: vertical;
+            -webkit-box-direction: normal;
+            -webkit-flex-direction: column;
+            -ms-flex-direction: column;
+            flex-direction: column;
+            line-height: 1;
+        }
+
+        .logo-hotwheels .logo-text .main {
+            font-size: 1.3rem;
+            font-weight: 900;
+            color: #ffcc00;
+            text-shadow: 2px 2px 0 #ff6600, 3px 3px 0 #000, 0 0 30px rgba(255, 102, 0, 0.3);
+            letter-spacing: 2px;
+        }
+
+        .logo-hotwheels .logo-text .main .flame {
+            color: #ff4400;
+            display: inline-block;
+            -webkit-animation: flameFlicker 0.8s ease-in-out infinite alternate;
+            -moz-animation: flameFlicker 0.8s ease-in-out infinite alternate;
+            -o-animation: flameFlicker 0.8s ease-in-out infinite alternate;
+            animation: flameFlicker 0.8s ease-in-out infinite alternate;
+        }
+
+        @-webkit-keyframes flameFlicker {
+            0% { -webkit-transform: scale(1) rotate(0deg); transform: scale(1) rotate(0deg); }
+            100% { -webkit-transform: scale(1.2) rotate(10deg); transform: scale(1.2) rotate(10deg); }
+        }
+        @keyframes flameFlicker {
+            0% { -webkit-transform: scale(1) rotate(0deg); -moz-transform: scale(1) rotate(0deg); -ms-transform: scale(1) rotate(0deg); -o-transform: scale(1) rotate(0deg); transform: scale(1) rotate(0deg); }
+            100% { -webkit-transform: scale(1.2) rotate(10deg); -moz-transform: scale(1.2) rotate(10deg); -ms-transform: scale(1.2) rotate(10deg); -o-transform: scale(1.2) rotate(10deg); transform: scale(1.2) rotate(10deg); }
+        }
+
+        .logo-hotwheels .logo-text .sub {
+            font-size: 0.5rem;
+            color: #ff8844;
+            letter-spacing: 2px;
+            font-family: 'Segoe UI', Arial, -apple-system, BlinkMacSystemFont, sans-serif;
+            font-weight: 700;
+            text-shadow: 0 0 10px rgba(255, 136, 68, 0.2);
+        }
+
+        .race-info {
+            text-align: right;
+            color: #aaa;
+            font-family: 'Segoe UI', Arial, -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 0.6rem;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 3px 12px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 102, 0, 0.2);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+        }
+
+        .race-info .laps {
+            color: #ffcc00;
+            font-size: 1.2rem;
+            font-weight: 900;
+            display: block;
+            line-height: 1.2;
+            -webkit-transition: all 0.3s;
+            -moz-transition: all 0.3s;
+            -o-transition: all 0.3s;
+            transition: all 0.3s;
+        }
+
+        .race-info .laps.winner {
+            color: #ffcc00;
+            -webkit-animation: winnerPulse 0.5s ease-in-out infinite alternate;
+            -moz-animation: winnerPulse 0.5s ease-in-out infinite alternate;
+            -o-animation: winnerPulse 0.5s ease-in-out infinite alternate;
+            animation: winnerPulse 0.5s ease-in-out infinite alternate;
+        }
+
+        @-webkit-keyframes winnerPulse {
+            0% { -webkit-transform: scale(1); transform: scale(1); text-shadow: 0 0 20px rgba(255, 204, 0, 0.3); }
+            100% { -webkit-transform: scale(1.1); transform: scale(1.1); text-shadow: 0 0 40px rgba(255, 204, 0, 0.8); }
+        }
+        @keyframes winnerPulse {
+            0% { -webkit-transform: scale(1); -moz-transform: scale(1); -ms-transform: scale(1); -o-transform: scale(1); transform: scale(1); text-shadow: 0 0 20px rgba(255, 204, 0, 0.3); }
+            100% { -webkit-transform: scale(1.1); -moz-transform: scale(1.1); -ms-transform: scale(1.1); -o-transform: scale(1.1); transform: scale(1.1); text-shadow: 0 0 40px rgba(255, 204, 0, 0.8); }
+        }
+
+        /* ============================================================
+           PISTA DE CARRERAS
+           ============================================================ */
+        .track-container {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 8.5;
+            background: #1a1a2a;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 3px solid #333;
+            -webkit-box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.6);
+            box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.6);
+            cursor: pointer;
+            margin-bottom: 10px;
+            -webkit-transition: opacity 0.3s;
+            -moz-transition: opacity 0.3s;
+            -o-transition: opacity 0.3s;
+            transition: opacity 0.3s;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .track-container.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        .track {
+            position: absolute;
+            inset: 0;
+            background:
+                repeating-linear-gradient(90deg,
+                    #2a2a3a 0px,
+                    #2a2a3a 30px,
+                    #333344 30px,
+                    #333344 60px);
+            opacity: 0.5;
+        }
+
+        .track::before {
+            content: '';
+            position: absolute;
+            top: 30%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: repeating-linear-gradient(90deg,
+                    #ffcc00 0px,
+                    #ffcc00 25px,
+                    transparent 25px,
+                    transparent 35px);
+            opacity: 0.3;
+            -webkit-animation: trackLines 0.6s linear infinite;
+            -moz-animation: trackLines 0.6s linear infinite;
+            -o-animation: trackLines 0.6s linear infinite;
+            animation: trackLines 0.6s linear infinite;
+        }
+
+        .track::after {
+            content: '';
+            position: absolute;
+            bottom: 30%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: repeating-linear-gradient(90deg,
+                    #ffcc00 0px,
+                    #ffcc00 25px,
+                    transparent 25px,
+                    transparent 35px);
+            opacity: 0.3;
+            -webkit-animation: trackLines 0.6s linear infinite;
+            -moz-animation: trackLines 0.6s linear infinite;
+            -o-animation: trackLines 0.6s linear infinite;
+            animation: trackLines 0.6s linear infinite;
+            -webkit-animation-delay: 0.3s;
+            -moz-animation-delay: 0.3s;
+            -o-animation-delay: 0.3s;
+            animation-delay: 0.3s;
+        }
+
+        @-webkit-keyframes trackLines {
+            0% { -webkit-transform: translateX(0); transform: translateX(0); }
+            100% { -webkit-transform: translateX(-35px); transform: translateX(-35px); }
+        }
+        @keyframes trackLines {
+            0% { -webkit-transform: translateX(0); -moz-transform: translateX(0); -ms-transform: translateX(0); -o-transform: translateX(0); transform: translateX(0); }
+            100% { -webkit-transform: translateX(-35px); -moz-transform: translateX(-35px); -ms-transform: translateX(-35px); -o-transform: translateX(-35px); transform: translateX(-35px); }
+        }
+
+        .finish-line {
+            position: absolute;
+            right: 5%;
+            top: 15%;
+            bottom: 15%;
+            width: 14px;
+            background: repeating-conic-gradient(#fff 0% 25%, #222 0% 50%) 0 0 / 10px 10px;
+            border-radius: 3px;
+            opacity: 0.6;
+            z-index: 2;
+            -webkit-box-shadow: 0 0 40px rgba(255, 204, 0, 0.2);
+            box-shadow: 0 0 40px rgba(255, 204, 0, 0.2);
+            -webkit-animation: finishGlow 1s ease-in-out infinite alternate;
+            -moz-animation: finishGlow 1s ease-in-out infinite alternate;
+            -o-animation: finishGlow 1s ease-in-out infinite alternate;
+            animation: finishGlow 1s ease-in-out infinite alternate;
+        }
+
+        @-webkit-keyframes finishGlow {
+            0% { -webkit-box-shadow: 0 0 20px rgba(255, 204, 0, 0.2); box-shadow: 0 0 20px rgba(255, 204, 0, 0.2); }
+            100% { -webkit-box-shadow: 0 0 60px rgba(255, 204, 0, 0.6); box-shadow: 0 0 60px rgba(255, 204, 0, 0.6); }
+        }
+        @keyframes finishGlow {
+            0% { -webkit-box-shadow: 0 0 20px rgba(255, 204, 0, 0.2); box-shadow: 0 0 20px rgba(255, 204, 0, 0.2); }
+            100% { -webkit-box-shadow: 0 0 60px rgba(255, 204, 0, 0.6); box-shadow: 0 0 60px rgba(255, 204, 0, 0.6); }
+        }
+
+        .finish-line::after {
+            content: '🏁';
+            position: absolute;
+            top: -22px;
+            left: 50%;
+            -webkit-transform: translateX(-50%);
+            -moz-transform: translateX(-50%);
+            -ms-transform: translateX(-50%);
+            -o-transform: translateX(-50%);
+            transform: translateX(-50%);
+            font-size: 0.9rem;
+            -webkit-filter: drop-shadow(0 0 10px rgba(255, 204, 0, 0.3));
+            filter: drop-shadow(0 0 10px rgba(255, 204, 0, 0.3));
+        }
+
+        /* ============================================================
+           AUTO
+           ============================================================ */
+        .race-car {
+            position: absolute;
+            font-size: 2.6rem;
+            top: 50%;
+            left: 4%;
+            -webkit-transform: translateY(-50%);
+            -moz-transform: translateY(-50%);
+            -ms-transform: translateY(-50%);
+            -o-transform: translateY(-50%);
+            transform: translateY(-50%);
+            -webkit-transition: left 0.08s linear;
+            -moz-transition: left 0.08s linear;
+            -o-transition: left 0.08s linear;
+            transition: left 0.08s linear;
+            z-index: 3;
+            -webkit-filter: drop-shadow(0 0 30px rgba(255, 100, 0, 0.5));
+            filter: drop-shadow(0 0 30px rgba(255, 100, 0, 0.5));
+            will-change: left;
+        }
+
+        .race-car .car-body {
+            display: block;
+            -webkit-transition: -webkit-transform 0.1s ease;
+            -moz-transition: -moz-transform 0.1s ease;
+            -o-transition: -o-transform 0.1s ease;
+            transition: transform 0.1s ease;
+            line-height: 1;
+            -webkit-transform: scaleX(-1);
+            -moz-transform: scaleX(-1);
+            -ms-transform: scaleX(-1);
+            -o-transform: scaleX(-1);
+            transform: scaleX(-1);
+        }
+
+        .race-car .car-body .emoji {
+            display: block;
+            -webkit-transition: all 0.3s;
+            -moz-transition: all 0.3s;
+            -o-transition: all 0.3s;
+            transition: all 0.3s;
+        }
+
+        .race-car .car-body.nitro {
+            -webkit-animation: nitroBoost 0.3s ease-in-out;
+            -moz-animation: nitroBoost 0.3s ease-in-out;
+            -o-animation: nitroBoost 0.3s ease-in-out;
+            animation: nitroBoost 0.3s ease-in-out;
+        }
+
+        @-webkit-keyframes nitroBoost {
+            0% { -webkit-transform: scaleX(-1) scale(1) rotate(0deg); transform: scaleX(-1) scale(1) rotate(0deg); }
+            25% { -webkit-transform: scaleX(-1) scale(1.3) rotate(-5deg); transform: scaleX(-1) scale(1.3) rotate(-5deg); }
+            50% { -webkit-transform: scaleX(-1) scale(1.1) rotate(3deg); transform: scaleX(-1) scale(1.1) rotate(3deg); }
+            75% { -webkit-transform: scaleX(-1) scale(1.2) rotate(-3deg); transform: scaleX(-1) scale(1.2) rotate(-3deg); }
+            100% { -webkit-transform: scaleX(-1) scale(1) rotate(0deg); transform: scaleX(-1) scale(1) rotate(0deg); }
+        }
+        @keyframes nitroBoost {
+            0% { -webkit-transform: scaleX(-1) scale(1) rotate(0deg); -moz-transform: scaleX(-1) scale(1) rotate(0deg); -ms-transform: scaleX(-1) scale(1) rotate(0deg); -o-transform: scaleX(-1) scale(1) rotate(0deg); transform: scaleX(-1) scale(1) rotate(0deg); }
+            25% { -webkit-transform: scaleX(-1) scale(1.3) rotate(-5deg); -moz-transform: scaleX(-1) scale(1.3) rotate(-5deg); -ms-transform: scaleX(-1) scale(1.3) rotate(-5deg); -o-transform: scaleX(-1) scale(1.3) rotate(-5deg); transform: scaleX(-1) scale(1.3) rotate(-5deg); }
+            50% { -webkit-transform: scaleX(-1) scale(1.1) rotate(3deg); -moz-transform: scaleX(-1) scale(1.1) rotate(3deg); -ms-transform: scaleX(-1) scale(1.1) rotate(3deg); -o-transform: scaleX(-1) scale(1.1) rotate(3deg); transform: scaleX(-1) scale(1.1) rotate(3deg); }
+            75% { -webkit-transform: scaleX(-1) scale(1.2) rotate(-3deg); -moz-transform: scaleX(-1) scale(1.2) rotate(-3deg); -ms-transform: scaleX(-1) scale(1.2) rotate(-3deg); -o-transform: scaleX(-1) scale(1.2) rotate(-3deg); transform: scaleX(-1) scale(1.2) rotate(-3deg); }
+            100% { -webkit-transform: scaleX(-1) scale(1) rotate(0deg); -moz-transform: scaleX(-1) scale(1) rotate(0deg); -ms-transform: scaleX(-1) scale(1) rotate(0deg); -o-transform: scaleX(-1) scale(1) rotate(0deg); transform: scaleX(-1) scale(1) rotate(0deg); }
+        }
+
+        .race-car .car-body.winner {
+            -webkit-animation: winnerDance 0.6s ease-in-out infinite alternate;
+            -moz-animation: winnerDance 0.6s ease-in-out infinite alternate;
+            -o-animation: winnerDance 0.6s ease-in-out infinite alternate;
+            animation: winnerDance 0.6s ease-in-out infinite alternate;
+        }
+
+        @-webkit-keyframes winnerDance {
+            0% { -webkit-transform: scaleX(1) scale(1) rotate(-5deg); transform: scaleX(1) scale(1) rotate(-5deg); }
+            100% { -webkit-transform: scaleX(1) scale(1.2) rotate(5deg); transform: scaleX(1) scale(1.2) rotate(5deg); }
+        }
+        @keyframes winnerDance {
+            0% { -webkit-transform: scaleX(1) scale(1) rotate(-5deg); -moz-transform: scaleX(1) scale(1) rotate(-5deg); -ms-transform: scaleX(1) scale(1) rotate(-5deg); -o-transform: scaleX(1) scale(1) rotate(-5deg); transform: scaleX(1) scale(1) rotate(-5deg); }
+            100% { -webkit-transform: scaleX(1) scale(1.2) rotate(5deg); -moz-transform: scaleX(1) scale(1.2) rotate(5deg); -ms-transform: scaleX(1) scale(1.2) rotate(5deg); -o-transform: scaleX(1) scale(1.2) rotate(5deg); transform: scaleX(1) scale(1.2) rotate(5deg); }
+        }
+
+        .race-car .exhaust {
+            position: absolute;
+            left: -8px;
+            top: 50%;
+            -webkit-transform: translateY(-50%);
+            -moz-transform: translateY(-50%);
+            -ms-transform: translateY(-50%);
+            -o-transform: translateY(-50%);
+            transform: translateY(-50%);
+            font-size: 0.7rem;
+            opacity: 0;
+            -webkit-transition: opacity 0.15s;
+            -moz-transition: opacity 0.15s;
+            -o-transition: opacity 0.15s;
+            transition: opacity 0.15s;
+            pointer-events: none;
+        }
+
+        .race-car .exhaust.active {
+            opacity: 0.7;
+            -webkit-animation: exhaustPuff 0.25s ease-out forwards;
+            -moz-animation: exhaustPuff 0.25s ease-out forwards;
+            -o-animation: exhaustPuff 0.25s ease-out forwards;
+            animation: exhaustPuff 0.25s ease-out forwards;
+        }
+
+        .race-car .exhaust.nitro-exhaust {
+            font-size: 1.2rem;
+            -webkit-animation: nitroExhaust 0.4s ease-out forwards;
+            -moz-animation: nitroExhaust 0.4s ease-out forwards;
+            -o-animation: nitroExhaust 0.4s ease-out forwards;
+            animation: nitroExhaust 0.4s ease-out forwards;
+        }
+
+        @-webkit-keyframes exhaustPuff {
+            0% { -webkit-transform: translateY(-50%) scale(0.3); transform: translateY(-50%) scale(0.3); opacity: 0.7; }
+            100% { -webkit-transform: translateY(-50%) translateX(-18px) scale(1.8); transform: translateY(-50%) translateX(-18px) scale(1.8); opacity: 0; }
+        }
+        @keyframes exhaustPuff {
+            0% { -webkit-transform: translateY(-50%) scale(0.3); -moz-transform: translateY(-50%) scale(0.3); -ms-transform: translateY(-50%) scale(0.3); -o-transform: translateY(-50%) scale(0.3); transform: translateY(-50%) scale(0.3); opacity: 0.7; }
+            100% { -webkit-transform: translateY(-50%) translateX(-18px) scale(1.8); -moz-transform: translateY(-50%) translateX(-18px) scale(1.8); -ms-transform: translateY(-50%) translateX(-18px) scale(1.8); -o-transform: translateY(-50%) translateX(-18px) scale(1.8); transform: translateY(-50%) translateX(-18px) scale(1.8); opacity: 0; }
+        }
+
+        @-webkit-keyframes nitroExhaust {
+            0% { -webkit-transform: translateY(-50%) scale(0.5); transform: translateY(-50%) scale(0.5); opacity: 1; }
+            50% { -webkit-transform: translateY(-50%) translateX(-30px) scale(2.5); transform: translateY(-50%) translateX(-30px) scale(2.5); opacity: 0.8; }
+            100% { -webkit-transform: translateY(-50%) translateX(-50px) scale(3); transform: translateY(-50%) translateX(-50px) scale(3); opacity: 0; }
+        }
+        @keyframes nitroExhaust {
+            0% { -webkit-transform: translateY(-50%) scale(0.5); -moz-transform: translateY(-50%) scale(0.5); -ms-transform: translateY(-50%) scale(0.5); -o-transform: translateY(-50%) scale(0.5); transform: translateY(-50%) scale(0.5); opacity: 1; }
+            50% { -webkit-transform: translateY(-50%) translateX(-30px) scale(2.5); -moz-transform: translateY(-50%) translateX(-30px) scale(2.5); -ms-transform: translateY(-50%) translateX(-30px) scale(2.5); -o-transform: translateY(-50%) translateX(-30px) scale(2.5); transform: translateY(-50%) translateX(-30px) scale(2.5); opacity: 0.8; }
+            100% { -webkit-transform: translateY(-50%) translateX(-50px) scale(3); -moz-transform: translateY(-50%) translateX(-50px) scale(3); -ms-transform: translateY(-50%) translateX(-50px) scale(3); -o-transform: translateY(-50%) translateX(-50px) scale(3); transform: translateY(-50%) translateX(-50px) scale(3); opacity: 0; }
+        }
+
+        .race-car .sparks {
+            position: absolute;
+            pointer-events: none;
+            z-index: 4;
+            font-size: 0.6rem;
+            opacity: 0;
+        }
+
+        .race-car .sparks.active {
+            opacity: 1;
+            -webkit-animation: sparkFly 0.3s ease-out forwards;
+            -moz-animation: sparkFly 0.3s ease-out forwards;
+            -o-animation: sparkFly 0.3s ease-out forwards;
+            animation: sparkFly 0.3s ease-out forwards;
+        }
+
+        @-webkit-keyframes sparkFly {
+            0% { -webkit-transform: translateY(-50%) scale(0.5); transform: translateY(-50%) scale(0.5); opacity: 1; }
+            100% { -webkit-transform: translateY(-50%) translateX(-40px) scale(2); transform: translateY(-50%) translateX(-40px) scale(2); opacity: 0; }
+        }
+        @keyframes sparkFly {
+            0% { -webkit-transform: translateY(-50%) scale(0.5); -moz-transform: translateY(-50%) scale(0.5); -ms-transform: translateY(-50%) scale(0.5); -o-transform: translateY(-50%) scale(0.5); transform: translateY(-50%) scale(0.5); opacity: 1; }
+            100% { -webkit-transform: translateY(-50%) translateX(-40px) scale(2); -moz-transform: translateY(-50%) translateX(-40px) scale(2); -ms-transform: translateY(-50%) translateX(-40px) scale(2); -o-transform: translateY(-50%) translateX(-40px) scale(2); transform: translateY(-50%) translateX(-40px) scale(2); opacity: 0; }
+        }
+
+        .speed-lines {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0;
+            -webkit-transition: opacity 0.2s;
+            -moz-transition: opacity 0.2s;
+            -o-transition: opacity 0.2s;
+            transition: opacity 0.2s;
+        }
+
+        .speed-lines.active {
+            opacity: 0.10;
+        }
+
+        .speed-lines .line {
+            position: absolute;
+            height: 2px;
+            background: #ffcc00;
+            border-radius: 2px;
+            -webkit-animation: speedLine 0.3s linear infinite;
+            -moz-animation: speedLine 0.3s linear infinite;
+            -o-animation: speedLine 0.3s linear infinite;
+            animation: speedLine 0.3s linear infinite;
+        }
+
+        .speed-lines .line:nth-child(1) {
+            top: 20%;
+            left: -20%;
+            width: 25%;
+            -webkit-animation-duration: 0.2s;
+            -moz-animation-duration: 0.2s;
+            -o-animation-duration: 0.2s;
+            animation-duration: 0.2s;
+        }
+        .speed-lines .line:nth-child(2) {
+            top: 45%;
+            left: -40%;
+            width: 35%;
+            -webkit-animation-duration: 0.25s;
+            -moz-animation-duration: 0.25s;
+            -o-animation-duration: 0.25s;
+            animation-duration: 0.25s;
+            -webkit-animation-delay: 0.05s;
+            -moz-animation-delay: 0.05s;
+            -o-animation-delay: 0.05s;
+            animation-delay: 0.05s;
+        }
+        .speed-lines .line:nth-child(3) {
+            top: 70%;
+            left: -10%;
+            width: 20%;
+            -webkit-animation-duration: 0.18s;
+            -moz-animation-duration: 0.18s;
+            -o-animation-duration: 0.18s;
+            animation-duration: 0.18s;
+            -webkit-animation-delay: 0.1s;
+            -moz-animation-delay: 0.1s;
+            -o-animation-delay: 0.1s;
+            animation-delay: 0.1s;
+        }
+
+        @-webkit-keyframes speedLine {
+            0% { -webkit-transform: translateX(0); transform: translateX(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { -webkit-transform: translateX(calc(100vw + 50%)); transform: translateX(calc(100vw + 50%)); opacity: 0; }
+        }
+        @keyframes speedLine {
+            0% { -webkit-transform: translateX(0); -moz-transform: translateX(0); -ms-transform: translateX(0); -o-transform: translateX(0); transform: translateX(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { -webkit-transform: translateX(calc(100vw + 50%)); -moz-transform: translateX(calc(100vw + 50%)); -ms-transform: translateX(calc(100vw + 50%)); -o-transform: translateX(calc(100vw + 50%)); transform: translateX(calc(100vw + 50%)); opacity: 0; }
+        }
+
+        .track-decorations {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .track-deco {
+            position: absolute;
+            font-size: 1rem;
+            opacity: 0.08;
+        }
+
+        .track-deco:nth-child(1) {
+            top: 5%;
+            left: 10%;
+            font-size: 1.8rem;
+            opacity: 0.06;
+        }
+        .track-deco:nth-child(2) {
+            bottom: 5%;
+            left: 20%;
+            font-size: 2rem;
+            opacity: 0.05;
+        }
+        .track-deco:nth-child(3) {
+            top: 5%;
+            right: 20%;
+            font-size: 1.5rem;
+            opacity: 0.06;
+        }
+        .track-deco:nth-child(4) {
+            bottom: 5%;
+            right: 12%;
+            font-size: 1.8rem;
+            opacity: 0.05;
+        }
+
+        /* ============================================================
+           BOTONES
+           ============================================================ */
+        .action-area {
+            display: -webkit-box;
+            display: -webkit-flex;
+            display: -ms-flexbox;
+            display: flex;
+            -webkit-box-pack: center;
+            -webkit-justify-content: center;
+            -ms-flex-pack: center;
+            justify-content: center;
+            -webkit-box-align: center;
+            -webkit-align-items: center;
+            -ms-flex-align: center;
+            align-items: center;
+            gap: 10px;
+            -webkit-flex-wrap: wrap;
+            -ms-flex-wrap: wrap;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            background: -webkit-linear-gradient(135deg, #ff6600, #cc4400);
+            background: -moz-linear-gradient(135deg, #ff6600, #cc4400);
+            background: -o-linear-gradient(135deg, #ff6600, #cc4400);
+            background: linear-gradient(135deg, #ff6600, #cc4400);
+            color: #fff;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 60px;
+            font-family: 'Arial Black', 'Impact', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-size: 0.9rem;
+            cursor: pointer;
+            border: 3px solid #ffcc00;
+            -webkit-box-shadow: 0 5px 0 #992200, 0 10px 30px rgba(255, 102, 0, 0.25);
+            box-shadow: 0 5px 0 #992200, 0 10px 30px rgba(255, 102, 0, 0.25);
+            -webkit-transition: 0.06s linear;
+            -moz-transition: 0.06s linear;
+            -o-transition: 0.06s linear;
+            transition: 0.06s linear;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 0 #992200;
+            -webkit-box-flex: 1;
+            -webkit-flex: 1;
+            -ms-flex: 1;
+            flex: 1;
+            min-width: 100px;
+            position: relative;
+            overflow: hidden;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        .action-btn::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 60%);
+            opacity: 0;
+            -webkit-transition: opacity 0.3s;
+            -moz-transition: opacity 0.3s;
+            -o-transition: opacity 0.3s;
+            transition: opacity 0.3s;
+        }
+
+        .action-btn:hover::after {
+            opacity: 1;
+        }
+
+        .action-btn:active {
+            -webkit-transform: translateY(4px);
+            -moz-transform: translateY(4px);
+            -ms-transform: translateY(4px);
+            -o-transform: translateY(4px);
+            transform: translateY(4px);
+            -webkit-box-shadow: 0 1px 0 #992200, 0 10px 30px rgba(255, 102, 0, 0.2);
+            box-shadow: 0 1px 0 #992200, 0 10px 30px rgba(255, 102, 0, 0.2);
+        }
+
+        .action-btn.secondary {
+            background: -webkit-linear-gradient(135deg, #444, #222);
+            background: -moz-linear-gradient(135deg, #444, #222);
+            background: -o-linear-gradient(135deg, #444, #222);
+            background: linear-gradient(135deg, #444, #222);
+            border-color: #666;
+            -webkit-box-shadow: 0 5px 0 #111, 0 10px 30px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 5px 0 #111, 0 10px 30px rgba(0, 0, 0, 0.3);
+            text-shadow: 0 2px 0 #111;
+        }
+
+        .action-btn:disabled {
+            opacity: 0.5;
+            -webkit-transform: translateY(2px);
+            -moz-transform: translateY(2px);
+            -ms-transform: translateY(2px);
+            -o-transform: translateY(2px);
+            transform: translateY(2px);
+            -webkit-box-shadow: 0 2px 0 #992200;
+            box-shadow: 0 2px 0 #992200;
+            cursor: not-allowed;
+        }
+
+        .action-btn.winner-btn {
+            background: -webkit-linear-gradient(135deg, #ffcc00, #ff8800);
+            background: -moz-linear-gradient(135deg, #ffcc00, #ff8800);
+            background: -o-linear-gradient(135deg, #ffcc00, #ff8800);
+            background: linear-gradient(135deg, #ffcc00, #ff8800);
+            border-color: #fff;
+            -webkit-box-shadow: 0 5px 0 #cc8800, 0 10px 40px rgba(255, 204, 0, 0.4);
+            box-shadow: 0 5px 0 #cc8800, 0 10px 40px rgba(255, 204, 0, 0.4);
+            -webkit-animation: btnWinnerPulse 0.8s ease-in-out infinite alternate;
+            -moz-animation: btnWinnerPulse 0.8s ease-in-out infinite alternate;
+            -o-animation: btnWinnerPulse 0.8s ease-in-out infinite alternate;
+            animation: btnWinnerPulse 0.8s ease-in-out infinite alternate;
+        }
+
+        @-webkit-keyframes btnWinnerPulse {
+            0% { -webkit-transform: scale(1); transform: scale(1); -webkit-box-shadow: 0 5px 0 #cc8800, 0 10px 30px rgba(255, 204, 0, 0.3); box-shadow: 0 5px 0 #cc8800, 0 10px 30px rgba(255, 204, 0, 0.3); }
+            100% { -webkit-transform: scale(1.03); transform: scale(1.03); -webkit-box-shadow: 0 5px 0 #cc8800, 0 15px 50px rgba(255, 204, 0, 0.6); box-shadow: 0 5px 0 #cc8800, 0 15px 50px rgba(255, 204, 0, 0.6); }
+        }
+        @keyframes btnWinnerPulse {
+            0% { -webkit-transform: scale(1); -moz-transform: scale(1); -ms-transform: scale(1); -o-transform: scale(1); transform: scale(1); -webkit-box-shadow: 0 5px 0 #cc8800, 0 10px 30px rgba(255, 204, 0, 0.3); box-shadow: 0 5px 0 #cc8800, 0 10px 30px rgba(255, 204, 0, 0.3); }
+            100% { -webkit-transform: scale(1.03); -moz-transform: scale(1.03); -ms-transform: scale(1.03); -o-transform: scale(1.03); transform: scale(1.03); -webkit-box-shadow: 0 5px 0 #cc8800, 0 15px 50px rgba(255, 204, 0, 0.6); box-shadow: 0 5px 0 #cc8800, 0 15px 50px rgba(255, 204, 0, 0.6); }
+        }
+
+        /* ============================================================
+           BOTÓN VER INVITACIÓN
+           ============================================================ */
+        .invite-btn-wrapper {
+            display: none;
+            -webkit-box-pack: center;
+            -webkit-justify-content: center;
+            -ms-flex-pack: center;
+            justify-content: center;
+            margin-top: 8px;
+            width: 100%;
+            -webkit-animation: fadeInUp 0.5s ease;
+            -moz-animation: fadeInUp 0.5s ease;
+            -o-animation: fadeInUp 0.5s ease;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .invite-btn-wrapper.show {
+            display: -webkit-box;
+            display: -webkit-flex;
+            display: -ms-flexbox;
+            display: flex;
+        }
+
+        @-webkit-keyframes fadeInUp {
+            0% { opacity: 0; -webkit-transform: translateY(20px) scale(0.9); transform: translateY(20px) scale(0.9); }
+            100% { opacity: 1; -webkit-transform: translateY(0) scale(1); transform: translateY(0) scale(1); }
+        }
+        @keyframes fadeInUp {
+            0% { opacity: 0; -webkit-transform: translateY(20px) scale(0.9); -moz-transform: translateY(20px) scale(0.9); -ms-transform: translateY(20px) scale(0.9); -o-transform: translateY(20px) scale(0.9); transform: translateY(20px) scale(0.9); }
+            100% { opacity: 1; -webkit-transform: translateY(0) scale(1); -moz-transform: translateY(0) scale(1); -ms-transform: translateY(0) scale(1); -o-transform: translateY(0) scale(1); transform: translateY(0) scale(1); }
+        }
+
+        .invite-btn {
+            background: -webkit-linear-gradient(135deg, #ffcc00, #ff8800);
+            background: -moz-linear-gradient(135deg, #ffcc00, #ff8800);
+            background: -o-linear-gradient(135deg, #ffcc00, #ff8800);
+            background: linear-gradient(135deg, #ffcc00, #ff8800);
+            color: #1a1a2e;
+            border: none;
+            padding: 14px 40px;
+            border-radius: 60px;
+            font-family: 'Arial Black', 'Impact', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-size: 1.2rem;
+            cursor: pointer;
+            border: 3px solid #fff;
+            -webkit-box-shadow: 0 8px 0 #cc8800, 0 15px 50px rgba(255, 204, 0, 0.4);
+            box-shadow: 0 8px 0 #cc8800, 0 15px 50px rgba(255, 204, 0, 0.4);
+            -webkit-transition: 0.08s linear;
+            -moz-transition: 0.08s linear;
+            -o-transition: 0.08s linear;
+            transition: 0.08s linear;
+            letter-spacing: 2px;
+            text-shadow: 0 1px 0 rgba(255, 255, 255, 0.3);
+            width: 100%;
+            max-width: 320px;
+            position: relative;
+            overflow: hidden;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        .invite-btn::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, transparent 60%);
+            opacity: 0;
+            -webkit-transition: opacity 0.3s;
+            -moz-transition: opacity 0.3s;
+            -o-transition: opacity 0.3s;
+            transition: opacity 0.3s;
+        }
+
+        .invite-btn:hover::after {
+            opacity: 1;
+        }
+
+        .invite-btn:hover {
+            -webkit-transform: scale(1.03);
+            -moz-transform: scale(1.03);
+            -ms-transform: scale(1.03);
+            -o-transform: scale(1.03);
+            transform: scale(1.03);
+            -webkit-box-shadow: 0 8px 0 #cc8800, 0 20px 60px rgba(255, 204, 0, 0.6);
+            box-shadow: 0 8px 0 #cc8800, 0 20px 60px rgba(255, 204, 0, 0.6);
+        }
+
+        .invite-btn:active {
+            -webkit-transform: translateY(6px);
+            -moz-transform: translateY(6px);
+            -ms-transform: translateY(6px);
+            -o-transform: translateY(6px);
+            transform: translateY(6px);
+            -webkit-box-shadow: 0 2px 0 #cc8800, 0 15px 50px rgba(255, 204, 0, 0.3);
+            box-shadow: 0 2px 0 #cc8800, 0 15px 50px rgba(255, 204, 0, 0.3);
+        }
+
+        .invite-btn .pulse-dot {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            background: #ff0000;
+            border-radius: 50%;
+            margin-right: 10px;
+            -webkit-animation: dotPulse 0.8s ease-in-out infinite alternate;
+            -moz-animation: dotPulse 0.8s ease-in-out infinite alternate;
+            -o-animation: dotPulse 0.8s ease-in-out infinite alternate;
+            animation: dotPulse 0.8s ease-in-out infinite alternate;
+            vertical-align: middle;
+        }
+
+        @-webkit-keyframes dotPulse {
+            0% { -webkit-transform: scale(1); transform: scale(1); opacity: 0.5; }
+            100% { -webkit-transform: scale(1.5); transform: scale(1.5); opacity: 1; }
+        }
+        @keyframes dotPulse {
+            0% { -webkit-transform: scale(1); -moz-transform: scale(1); -ms-transform: scale(1); -o-transform: scale(1); transform: scale(1); opacity: 0.5; }
+            100% { -webkit-transform: scale(1.5); -moz-transform: scale(1.5); -ms-transform: scale(1.5); -o-transform: scale(1.5); transform: scale(1.5); opacity: 1; }
+        }
+
+        /* ============================================================
+           OVERLAY DE INVITACIÓN
+           ============================================================ */
+        .invitation-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.75);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            -webkit-box-pack: center;
+            -webkit-justify-content: center;
+            -ms-flex-pack: center;
+            justify-content: center;
+            -webkit-box-align: center;
+            -webkit-align-items: center;
+            -ms-flex-align: center;
+            align-items: center;
+            padding: 20px;
+            -webkit-animation: overlayFade 0.4s ease;
+            -moz-animation: overlayFade 0.4s ease;
+            -o-animation: overlayFade 0.4s ease;
+            animation: overlayFade 0.4s ease;
+        }
+
+        .invitation-overlay.show {
+            display: -webkit-box;
+            display: -webkit-flex;
+            display: -ms-flexbox;
+            display: flex;
+        }
+
+        @-webkit-keyframes overlayFade {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+        @keyframes overlayFade {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        .invitation-card {
+            background: -webkit-linear-gradient(160deg, #f5ede0, #ffffff, #f5ede0);
+            background: -moz-linear-gradient(160deg, #f5ede0, #ffffff, #f5ede0);
+            background: -o-linear-gradient(160deg, #f5ede0, #ffffff, #f5ede0);
+            background: linear-gradient(160deg, #f5ede0, #ffffff, #f5ede0);
+            border-radius: 30px;
+            padding: 30px 28px 28px;
+            max-width: 480px;
+            width: 100%;
+            border: 4px solid #ffcc00;
+            -webkit-box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8), 0 0 60px rgba(255, 102, 0, 0.2);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8), 0 0 60px rgba(255, 102, 0, 0.2);
+            -webkit-animation: cardPop 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            -moz-animation: cardPop 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            -o-animation: cardPop 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            animation: cardPop 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: relative;
+            overflow: hidden;
+            pointer-events: auto;
+        }
+
+        .invitation-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255, 204, 0, 0.05) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        @-webkit-keyframes cardPop {
+            0% { -webkit-transform: scale(0.5) rotate(-5deg); transform: scale(0.5) rotate(-5deg); opacity: 0; }
+            100% { -webkit-transform: scale(1) rotate(0deg); transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+        @keyframes cardPop {
+            0% { -webkit-transform: scale(0.5) rotate(-5deg); -moz-transform: scale(0.5) rotate(-5deg); -ms-transform: scale(0.5) rotate(-5deg); -o-transform: scale(0.5) rotate(-5deg); transform: scale(0.5) rotate(-5deg); opacity: 0; }
+            100% { -webkit-transform: scale(1) rotate(0deg); -moz-transform: scale(1) rotate(0deg); -ms-transform: scale(1) rotate(0deg); -o-transform: scale(1) rotate(0deg); transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        .invitation-card .inv-logo {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 2px;
+            -webkit-filter: drop-shadow(0 0 30px rgba(255, 100, 0, 0.3));
+            filter: drop-shadow(0 0 30px rgba(255, 100, 0, 0.3));
+        }
+
+        .invitation-card .inv-title {
+            text-align: center;
+            font-size: 1.6rem;
+            color: #cc0000;
+            text-shadow: 0 0 20px rgba(255, 0, 0, 0.1);
+            line-height: 1.3;
+        }
+
+        .invitation-card .inv-title span {
+            font-size: 1.8rem;
+            background: -webkit-linear-gradient(135deg, #ff6600, #ffcc00);
+            background: -moz-linear-gradient(135deg, #ff6600, #ffcc00);
+            background: -o-linear-gradient(135deg, #ff6600, #ffcc00);
+            background: linear-gradient(135deg, #ff6600, #ffcc00);
+            padding: 0 14px;
+            border-radius: 14px;
+            color: #fff;
+            text-shadow: 2px 2px 0 #992200;
+            display: inline-block;
+            margin: 0 4px;
+            -webkit-box-shadow: 0 4px 20px rgba(255, 102, 0, 0.3);
+            box-shadow: 0 4px 20px rgba(255, 102, 0, 0.3);
+            white-space: nowrap;
+        }
+
+        .invitation-card .inv-boy {
+            text-align: center;
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: #cc0000;
+            background: rgba(255, 204, 0, 0.12);
+            padding: 4px 24px;
+            border-radius: 16px;
+            border: 2px solid rgba(255, 102, 0, 0.15);
+            margin: 4px auto;
+            display: inline-block;
+            width: auto;
+        }
+
+        .invitation-card .inv-boy-wrapper {
+            text-align: center;
+        }
+
+        .invitation-card .inv-sub {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #ff6600;
+            font-family: 'Segoe UI', Arial, -apple-system, BlinkMacSystemFont, sans-serif;
+            font-weight: 900;
+            margin: 3px 0 8px;
+        }
+
+        .invitation-card .inv-details {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 14px 18px;
+            border-radius: 18px;
+            border-left: 6px solid #ff6600;
+            width: 100%;
+            -webkit-box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+            font-family: 'Segoe UI', Arial, -apple-system, BlinkMacSystemFont, sans-serif;
+            text-align: left;
+            line-height: 1.9;
+            margin: 6px 0;
+        }
+
+        .invitation-card .inv-details .row {
+            display: -webkit-box;
+            display: -webkit-flex;
+            display: -ms-flexbox;
+            display: flex;
+            -webkit-box-align: center;
+            -webkit-align-items: center;
+            -ms-flex-align: center;
+            align-items: center;
+            padding: 3px 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+        }
+
+        .invitation-card .inv-details .row:last-child {
+            border-bottom: none;
+        }
+
+        .invitation-card .inv-details .icon {
+            font-size: 1.1rem;
+            width: 30px;
+            text-align: center;
+            -webkit-flex-shrink: 0;
+            -ms-flex-negative: 0;
+            flex-shrink: 0;
+        }
+
+        .invitation-card .inv-details .label {
+            color: #888;
+            font-weight: 700;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            width: 65px;
+            -webkit-flex-shrink: 0;
+            -ms-flex-negative: 0;
+            flex-shrink: 0;
+        }
+
+        .invitation-card .inv-details .value {
+            color: #222;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .invitation-card .inv-details .value.highlight {
+            color: #cc0000;
+        }
+
+        .invitation-card .inv-details a {
+            color: #cc0000;
+            font-weight: 700;
+            text-decoration: none;
+            border-bottom: 2px solid #ff6600;
+            padding-bottom: 2px;
+            -webkit-transition: all 0.3s ease;
+            -moz-transition: all 0.3s ease;
+            -o-transition: all 0.3s ease;
+            transition: all 0.3s ease;
+        }
+
+        .invitation-card .inv-details a:hover {
+            color: #ff6600;
+            -webkit-transform: scale(1.02);
+            -moz-transform: scale(1.02);
+            -ms-transform: scale(1.02);
+            -o-transform: scale(1.02);
+            transform: scale(1.02);
+        }
+
+        .invitation-card .inv-cta {
+            background: -webkit-linear-gradient(135deg, #ff6600, #cc4400);
+            background: -moz-linear-gradient(135deg, #ff6600, #cc4400);
+            background: -o-linear-gradient(135deg, #ff6600, #cc4400);
+            background: linear-gradient(135deg, #ff6600, #cc4400);
+            color: #fff;
+            padding: 10px 35px;
+            border-radius: 60px;
+            font-family: 'Segoe UI', Arial, -apple-system, BlinkMacSystemFont, sans-serif;
+            font-weight: 900;
+            font-size: 1rem;
+            border: 3px solid #222;
+            -webkit-box-shadow: 0 5px 0 #222, 0 10px 30px rgba(255, 102, 0, 0.25);
+            box-shadow: 0 5px 0 #222, 0 10px 30px rgba(255, 102, 0, 0.25);
+            margin: 6px auto 0;
+            letter-spacing: 1.5px;
+            text-shadow: 0 2px 0 #992200;
+            cursor: default;
+            text-align: center;
+            display: inline-block;
+            width: auto;
+        }
+
+        .invitation-card .inv-cta-wrapper {
+            text-align: center;
+        }
+
+        .invitation-card .inv-footer {
+            font-family: 'Segoe UI', Arial, -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 0.75rem;
+            color: #888;
+            text-align: center;
+            margin-top: 6px;
+        }
+
+        .invitation-card .close-invite {
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #666;
+            -webkit-transition: -webkit-transform 0.2s, color 0.2s;
+            -moz-transition: -moz-transform 0.2s, color 0.2s;
+            -o-transition: -o-transform 0.2s, color 0.2s;
+            transition: transform 0.2s, color 0.2s;
+            font-family: Arial, sans-serif;
+            line-height: 1;
+            pointer-events: auto;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .invitation-card .close-invite:hover {
+            -webkit-transform: rotate(90deg);
+            -moz-transform: rotate(90deg);
+            -ms-transform: rotate(90deg);
+            -o-transform: rotate(90deg);
+            transform: rotate(90deg);
+            color: #cc0000;
+        }
+
+        /* ============================================================
+           CONFETI
+           ============================================================ */
+        .victory-confetti {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 999;
+        }
+
+        .victory-confetti .v-piece {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            opacity: 0;
+            -webkit-animation: victoryFall linear forwards;
+            -moz-animation: victoryFall linear forwards;
+            -o-animation: victoryFall linear forwards;
+            animation: victoryFall linear forwards;
+        }
+
+        @-webkit-keyframes victoryFall {
+            0% { -webkit-transform: translateY(-20px) rotate(0deg) scale(0); transform: translateY(-20px) rotate(0deg) scale(0); opacity: 0; }
+            10% { opacity: 1; }
+            100% { -webkit-transform: translateY(110vh) rotate(720deg) scale(1); transform: translateY(110vh) rotate(720deg) scale(1); opacity: 0; }
+        }
+        @keyframes victoryFall {
+            0% { -webkit-transform: translateY(-20px) rotate(0deg) scale(0); -moz-transform: translateY(-20px) rotate(0deg) scale(0); -ms-transform: translateY(-20px) rotate(0deg) scale(0); -o-transform: translateY(-20px) rotate(0deg) scale(0); transform: translateY(-20px) rotate(0deg) scale(0); opacity: 0; }
+            10% { opacity: 1; }
+            100% { -webkit-transform: translateY(110vh) rotate(720deg) scale(1); -moz-transform: translateY(110vh) rotate(720deg) scale(1); -ms-transform: translateY(110vh) rotate(720deg) scale(1); -o-transform: translateY(110vh) rotate(720deg) scale(1); transform: translateY(110vh) rotate(720deg) scale(1); opacity: 0; }
+        }
+
+        /* ============================================================
+           RESPONSIVE
+           ============================================================ */
+        @media (max-width: 540px) {
+            .game-container {
+                padding: 12px 12px 14px;
+                border-radius: 20px;
+            }
+
+            .logo-hotwheels .logo-text .main {
+                font-size: 1.0rem;
+                letter-spacing: 1px;
+            }
+            .logo-hotwheels .logo-icon {
+                font-size: 1.2rem;
+            }
+            .logo-hotwheels .logo-text .sub {
+                font-size: 0.4rem;
+                letter-spacing: 1px;
+            }
+            .race-info .laps {
+                font-size: 1rem;
+            }
+            .race-info {
+                font-size: 0.5rem;
+                padding: 2px 10px;
+            }
+
+            .race-car {
+                font-size: 2.0rem;
+            }
+
+            .action-btn {
+                font-size: 0.75rem;
+                padding: 8px 14px;
+                min-width: 80px;
+                border-width: 2px;
+            }
+
+            .track-container {
+                aspect-ratio: 16 / 9;
+            }
+
+            .invite-btn {
+                font-size: 1rem;
+                padding: 12px 24px;
+                max-width: 280px;
+            }
+            .invite-btn .pulse-dot {
+                width: 10px;
+                height: 10px;
+            }
+
+            .invitation-card {
+                padding: 22px 18px 20px;
+                max-width: 400px;
+            }
+
+            .invitation-card .inv-title {
+                font-size: 1.2rem;
+            }
+            .invitation-card .inv-title span {
+                font-size: 1.5rem;
+                padding: 0 10px;
+            }
+            .invitation-card .inv-boy {
+                font-size: 1.6rem;
+                padding: 3px 16px;
+            }
+            .invitation-card .inv-details {
+                padding: 10px 12px;
+                font-size: 0.8rem;
+            }
+            .invitation-card .inv-details .label {
+                width: 50px;
+                font-size: 0.55rem;
+            }
+            .invitation-card .inv-details .value {
+                font-size: 0.8rem;
+            }
+            .invitation-card .inv-details .icon {
+                font-size: 0.9rem;
+                width: 24px;
+            }
+            .invitation-card .inv-cta {
+                font-size: 0.85rem;
+                padding: 8px 24px;
+                border-width: 2px;
+            }
+            .invitation-card .inv-logo {
+                font-size: 2.4rem;
+            }
+            .invitation-card .inv-sub {
+                font-size: 0.9rem;
+            }
+            .invitation-card .close-invite {
+                font-size: 1.4rem;
+                top: 8px;
+                right: 12px;
+            }
+
+            .track-deco {
+                display: none;
+            }
+            .finish-line::after {
+                font-size: 0.7rem;
+                top: -18px;
+            }
+            .finish-line {
+                width: 10px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .game-container {
+                padding: 8px 8px 10px;
+                border-radius: 16px;
+            }
+
+            .logo-hotwheels .logo-text .main {
+                font-size: 0.8rem;
+            }
+            .logo-hotwheels .logo-icon {
+                font-size: 1.0rem;
+            }
+            .logo-hotwheels .logo-text .sub {
+                font-size: 0.35rem;
+            }
+            .race-info .laps {
+                font-size: 0.8rem;
+            }
+            .race-info {
+                font-size: 0.4rem;
+                padding: 2px 8px;
+            }
+
+            .race-car {
+                font-size: 1.6rem;
+            }
+
+            .action-btn {
+                font-size: 0.65rem;
+                padding: 6px 10px;
+                min-width: 60px;
+                border-width: 2px;
+            }
+
+            .invite-btn {
+                font-size: 0.85rem;
+                padding: 10px 18px;
+                max-width: 240px;
+            }
+            .invite-btn .pulse-dot {
+                width: 8px;
+                height: 8px;
+                margin-right: 6px;
+            }
+
+            .invitation-card {
+                padding: 18px 14px 16px;
+                max-width: 340px;
+            }
+
+            .invitation-card .inv-title {
+                font-size: 1rem;
+            }
+            .invitation-card .inv-title span {
+                font-size: 1.2rem;
+                padding: 0 8px;
+            }
+            .invitation-card .inv-boy {
+                font-size: 1.3rem;
+                padding: 2px 12px;
+            }
+            .invitation-card .inv-details {
+                padding: 8px 10px;
+                font-size: 0.7rem;
+                line-height: 1.6;
+            }
+            .invitation-card .inv-details .label {
+                width: 42px;
+                font-size: 0.45rem;
+            }
+            .invitation-card .inv-details .value {
+                font-size: 0.7rem;
+            }
+            .invitation-card .inv-details .icon {
+                font-size: 0.75rem;
+                width: 20px;
+            }
+            .invitation-card .inv-cta {
+                font-size: 0.7rem;
+                padding: 6px 16px;
+                border-width: 2px;
+            }
+            .invitation-card .inv-logo {
+                font-size: 2rem;
+            }
+            .invitation-card .inv-sub {
+                font-size: 0.75rem;
+            }
+            .invitation-card .close-invite {
+                font-size: 1.2rem;
+                top: 6px;
+                right: 10px;
+            }
+        }
+
+        /* ============================================================
+           SOPORTE PARA IPHONE (Safe Area)
+           ============================================================ */
+        @supports (padding: max(0px)) {
+            .invitation-card {
+                padding-left: max(28px, env(safe-area-inset-left));
+                padding-right: max(28px, env(safe-area-inset-right));
+                padding-top: max(30px, env(safe-area-inset-top));
+                padding-bottom: max(28px, env(safe-area-inset-bottom));
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================================
+    JUEGO PRINCIPAL
+    ============================================================ -->
+    <div class="game-container" id="gameContainer">
+
+        <!-- HEADER -->
+        <div class="game-header">
+            <div class="logo-hotwheels">
+                <span class="logo-icon">🏎️</span>
+                <div class="logo-text">
+                    <span class="main">
+                        HOT <span class="flame">🔥</span> WHEELS
+                    </span>
+                    <span class="sub">🏁 FIESTA DE CUMPLEAÑOS 🏁</span>
+                </div>
+            </div>
+            <div class="race-info">
+                <span>PROGRESO</span>
+                <span class="laps" id="progressDisplay">0%</span>
+            </div>
+        </div>
+
+        <!-- PISTA -->
+        <div class="track-container" id="trackContainer">
+            <div class="track"></div>
+
+            <div class="speed-lines" id="speedLines">
+                <div class="line"></div>
+                <div class="line"></div>
+                <div class="line"></div>
+            </div>
+
+            <div class="track-decorations">
+                <div class="track-deco">🔥</div>
+                <div class="track-deco">🏁</div>
+                <div class="track-deco">⚡</div>
+                <div class="track-deco">🔥</div>
+            </div>
+
+            <div class="finish-line"></div>
+
+            <div class="race-car" id="raceCar">
+                <span class="car-body" id="carBody">
+                    <span class="emoji" id="carEmoji">🏎️</span>
+                </span>
+                <span class="exhaust" id="exhaustEffect">💨</span>
+                <span class="sparks" id="sparksEffect">✨</span>
+            </div>
+        </div>
+
+        <!-- BOTONES -->
+        <div class="action-area">
+            <button class="action-btn" id="goBtn">🏎️ ¡Acelera!</button>
+            <button class="action-btn secondary" id="resetBtn">🔄 Reiniciar</button>
+        </div>
+
+        <!-- NUEVO: BOTÓN PARA VER INVITACIÓN -->
+        <div class="invite-btn-wrapper" id="inviteBtnWrapper">
+            <button class="invite-btn" id="showInviteBtn">
+                <span class="pulse-dot"></span>
+                🎉 Ver Invitación
+            </button>
+        </div>
+
+    </div>
+
+    <!-- ============================================================
+    INVITACIÓN (OVERLAY)
+    ============================================================ -->
+    <div class="invitation-overlay" id="invitationOverlay">
+        <div class="invitation-card">
+            <button class="close-invite" id="closeInvite">✕</button>
+
+            <div class="inv-logo">🏎️🔥</div>
+            <!-- <div class="inv-title">🏁 <span>Mis 2 Añitos</span> 🏁</div> -->
+            <div class="inv-title">
+                🏁 <span style="font-size: 1.8rem; padding: 0 14px; white-space: nowrap;">Mis 2 Añitos</span> 🏁
+            </div>
+
+            <div class="inv-boy-wrapper">
+                <div class="inv-boy">🧑‍🚀 José Antonio</div>
+            </div>
+
+            <div class="inv-sub">🔥 ¡Acelera a mi fiesta! 🔥</div>
+
+            <div class="inv-details">
+                <div class="row">
+                    <span class="icon">📅</span>
+                    <span class="label">Fecha</span>
+                    <span class="value">Domingo, 23 de Agosto</span>
+                </div>
+                <div class="row">
+                    <span class="icon">⏰</span>
+                    <span class="label">Hora</span>
+                    <span class="value">1:30 PM</span>
+                </div>
+                <div class="row">
+                    <span class="icon">📍</span>
+                    <span class="label">Lugar</span>
+                    <span class="value">Calle San Camilo 116 - VMT</span>
+                </div>
+                <div class="row">
+                    <span class="icon">📍</span>
+                    <span class="label">Ubicación</span>
+                    <a href="https://maps.app.goo.gl/5HoCpxzXW5XEpk2B8" 
+                       target="_blank" 
+                       style="color: #cc0000; font-weight: 700; text-decoration: none; border-bottom: 2px solid #ff6600; padding-bottom: 2px; transition: all 0.3s ease;">
+                       Ver en Maps
+                    </a>
+                </div>
+            </div>
+
+            <div class="inv-cta-wrapper">
+                <div class="inv-cta">🏁 ¡Nos vemos en la meta! 🏁</div>
+            </div>
+
+            <div class="inv-footer">🚗 ¡Trae tu auto más rápido! 💨</div>
+        </div>
+    </div>
+
+    <!-- CONFETI -->
+    <div class="victory-confetti" id="victoryConfetti"></div>
+
+    <script>
+        // ============================================================
+        // ELEMENTOS
+        // ============================================================
+        const car = document.getElementById('raceCar');
+        const carBody = document.getElementById('carBody');
+        const carEmoji = document.getElementById('carEmoji');
+        const track = document.getElementById('trackContainer');
+        const goBtn = document.getElementById('goBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const progressDisplay = document.getElementById('progressDisplay');
+        const overlay = document.getElementById('invitationOverlay');
+        const closeInvite = document.getElementById('closeInvite');
+        const showInviteBtn = document.getElementById('showInviteBtn');
+        const inviteBtnWrapper = document.getElementById('inviteBtnWrapper');
+        const confettiContainer = document.getElementById('victoryConfetti');
+        const exhaustEffect = document.getElementById('exhaustEffect');
+        const sparksEffect = document.getElementById('sparksEffect');
+        const speedLines = document.getElementById('speedLines');
+
+        let position = 4;
+        const maxPosition = 84;
+        const step = 4.2;
+        let isGameOver = false;
+        let isAnimating = false;
+        let isWinner = false;
+        let audioCtx = null;
+        let confettiActive = false;
+        let audioUnlocked = false;
+
+        // ============================================================
+        // FUNCIÓN PARA DESBLOQUEAR AUDIO EN iOS
+        // ============================================================
+        function unlockAudio() {
+            if (audioUnlocked) return;
+            try {
+                if (!audioCtx) {
+                    audioCtx = new(window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                // Crear y reproducir un sonido silencioso para desbloquear
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+                osc.start(audioCtx.currentTime);
+                osc.stop(audioCtx.currentTime + 0.001);
+                audioUnlocked = true;
+                console.log('🔊 Audio desbloqueado para iOS');
+            } catch (e) {
+                console.log('⚠️ Error al desbloquear audio:', e);
+            }
+        }
+
+        // Desbloquear audio al primer toque del usuario
+        document.addEventListener('touchstart', unlockAudio, { once: true });
+        document.addEventListener('click', unlockAudio, { once: true });
+
+        // ============================================================
+        // SONIDO - Versión compatible con iOS
+        // ============================================================
+        function playEngineSound() {
+            try {
+                if (!audioCtx) {
+                    audioCtx = new(window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(90 + Math.random() * 40, audioCtx.currentTime);
+                osc.frequency.linearRampToValueAtTime(200 + Math.random() * 80, audioCtx.currentTime + 0.12);
+                gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.18);
+                osc.start(audioCtx.currentTime);
+                osc.stop(audioCtx.currentTime + 0.18);
+            } catch (e) {
+                // Silenciar error en navegadores que no soportan Web Audio
+            }
+        }
+
+        function playNitroSound() {
+            try {
+                if (!audioCtx) {
+                    audioCtx = new(window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(150 + Math.random() * 50, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(400 + Math.random() * 100, audioCtx.currentTime + 0.25);
+                gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.3);
+                osc.start(audioCtx.currentTime);
+                osc.stop(audioCtx.currentTime + 0.3);
+            } catch (e) {}
+        }
+
+        function playVictorySound() {
+            try {
+                if (!audioCtx) {
+                    audioCtx = new(window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                const notes = [523, 659, 784, 1047, 784, 1047, 1318, 1047];
+                notes.forEach((freq, i) => {
+                    setTimeout(() => {
+                        try {
+                            const osc = audioCtx.createOscillator();
+                            const gain = audioCtx.createGain();
+                            osc.connect(gain);
+                            gain.connect(audioCtx.destination);
+                            osc.type = 'square';
+                            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                            gain.gain.setValueAtTime(0.03, audioCtx.currentTime);
+                            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.15);
+                            osc.start(audioCtx.currentTime);
+                            osc.stop(audioCtx.currentTime + 0.15);
+                        } catch (e) {}
+                    }, i * 100);
+                });
+            } catch (e) {}
+        }
+
+        // ============================================================
+        // FUNCIONES DEL JUEGO
+        // ============================================================
+        function updateCar() {
+            const percent = Math.min(position, maxPosition);
+            car.style.left = percent + '%';
+            const progress = Math.round((position / maxPosition) * 100);
+            const displayProgress = Math.min(progress, 100);
+            progressDisplay.textContent = displayProgress + '%';
+
+            const carBodyEl = carBody;
+
+            if (isAnimating) {
+                if (position > 60) {
+                    carBodyEl.classList.add('nitro');
+                    setTimeout(function() {
+                        carBodyEl.classList.remove('nitro');
+                    }, 300);
+                    if (Math.random() > 0.7) {
+                        playNitroSound();
+                    }
+                }
+
+                if (position > 70) {
+                    carEmoji.textContent = '🏎️💨';
+                } else if (position > 40) {
+                    carEmoji.textContent = '🚗💨';
+                } else {
+                    carEmoji.textContent = '🏎️';
+                }
+
+                speedLines.classList.add('active');
+
+                if (position > 50 && Math.random() > 0.6) {
+                    sparksEffect.classList.add('active');
+                    setTimeout(function() {
+                        sparksEffect.classList.remove('active');
+                    }, 300);
+                }
+
+            } else {
+                carBodyEl.classList.remove('nitro');
+                if (!isWinner) {
+                    carEmoji.textContent = '🏎️';
+                }
+                speedLines.classList.remove('active');
+            }
+
+            if (isAnimating && position < maxPosition) {
+                if (position > 60) {
+                    exhaustEffect.textContent = '💨💨';
+                    exhaustEffect.classList.add('nitro-exhaust');
+                    setTimeout(function() {
+                        exhaustEffect.classList.remove('nitro-exhaust');
+                    }, 400);
+                } else {
+                    exhaustEffect.textContent = '💨';
+                    exhaustEffect.classList.add('active');
+                    setTimeout(function() {
+                        exhaustEffect.classList.remove('active');
+                    }, 250);
+                }
+            }
+        }
+
+        function accelerate() {
+            if (isGameOver || isWinner) {
+                console.log('🚫 Juego terminado. Presiona Reiniciar para jugar de nuevo.');
+                return;
+            }
+
+            if (isAnimating) return;
+
+            // Desbloquear audio al primer clic
+            unlockAudio();
+            playEngineSound();
+
+            isAnimating = true;
+            goBtn.disabled = true;
+
+            var currentStep = step + (Math.random() * 2 - 1);
+            var newPosition = position + currentStep;
+
+            if (newPosition >= maxPosition) {
+                position = maxPosition;
+                updateCar();
+                setTimeout(function() {
+                    isAnimating = false;
+                    goBtn.disabled = false;
+                    winGame();
+                }, 200);
+                return;
+            }
+
+            position = newPosition;
+            updateCar();
+
+            car.style.transform = 'translateY(-50%) scale(1.05)';
+            setTimeout(function() {
+                car.style.transform = 'translateY(-50%) scale(1)';
+            }, 100);
+
+            carBody.style.transform = 'scaleX(-1) rotate(-3deg) scale(1.08)';
+            setTimeout(function() {
+                if (!isWinner) {
+                    carBody.style.transform = 'scaleX(-1) rotate(0deg) scale(1)';
+                }
+            }, 150);
+
+            setTimeout(function() {
+                isAnimating = false;
+                goBtn.disabled = false;
+            }, 150);
+        }
+
+        function winGame() {
+            if (isWinner) return;
+
+            isWinner = true;
+            isGameOver = true;
+            goBtn.disabled = true;
+
+            track.classList.add('disabled');
+
+            playVictorySound();
+
+            createVictoryConfetti();
+
+            carEmoji.textContent = '🏆';
+            car.style.filter = 'drop-shadow(0 0 50px rgba(255, 204, 0, 0.9))';
+            car.style.left = maxPosition + '%';
+            progressDisplay.textContent = '🏁 ¡META!';
+            progressDisplay.classList.add('winner');
+            speedLines.classList.remove('active');
+
+            carBody.classList.add('winner');
+            carBody.style.transform = 'scaleX(1)';
+
+            goBtn.textContent = '🏆 ¡Campeón!';
+            goBtn.classList.add('winner-btn');
+
+            inviteBtnWrapper.classList.add('show');
+
+            console.log('🏁 ¡Has ganado! Presiona "Ver Invitación" para ver la tarjeta.');
+        }
+
+        function createVictoryConfetti() {
+            if (confettiActive) return;
+            confettiActive = true;
+
+            var colors = ['#ff0000', '#ffcc00', '#00ccff', '#ff6600', '#00ff44', '#ff00ff', '#ffaa00', '#ff4444', '#ff8800',
+                '#ffffff'
+            ];
+            var container = confettiContainer;
+            container.innerHTML = '';
+
+            for (var i = 0; i < 100; i++) {
+                var piece = document.createElement('div');
+                piece.className = 'v-piece';
+                piece.style.left = Math.random() * 100 + '%';
+                piece.style.top = '-10px';
+                piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+                piece.style.width = (5 + Math.random() * 14) + 'px';
+                piece.style.height = (5 + Math.random() * 14) + 'px';
+                piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+                piece.style.animationDuration = (2.5 + Math.random() * 4) + 's';
+                piece.style.animationDelay = (Math.random() * 3) + 's';
+                if (Math.random() > 0.7) {
+                    piece.style.boxShadow = '0 0 10px ' + piece.style.background;
+                }
+                container.appendChild(piece);
+
+                (function(p) {
+                    setTimeout(function() {
+                        p.remove();
+                    }, 8000);
+                })(piece);
+            }
+
+            setTimeout(function() {
+                confettiActive = false;
+            }, 9000);
+        }
+
+        function showInvitation() {
+            overlay.classList.add('show');
+            console.log('🎉 Mostrando invitación...');
+        }
+
+        function resetGame() {
+            isWinner = false;
+            isGameOver = false;
+            isAnimating = false;
+
+            overlay.classList.remove('show');
+            inviteBtnWrapper.classList.remove('show');
+
+            position = 4;
+            car.style.left = position + '%';
+            car.style.filter = 'drop-shadow(0 0 30px rgba(255, 100, 0, 0.5))';
+            car.style.transform = 'translateY(-50%)';
+            carEmoji.textContent = '🏎️';
+            carBody.classList.remove('winner');
+            carBody.style.transform = 'scaleX(-1) rotate(0deg) scale(1)';
+
+            progressDisplay.textContent = '0%';
+            progressDisplay.classList.remove('winner');
+
+            track.classList.remove('disabled');
+
+            goBtn.disabled = false;
+            goBtn.textContent = '🏎️ ¡Acelera!';
+            goBtn.classList.remove('winner-btn');
+
+            confettiContainer.innerHTML = '';
+            confettiActive = false;
+
+            speedLines.classList.remove('active');
+            exhaustEffect.classList.remove('active');
+            exhaustEffect.classList.remove('nitro-exhaust');
+            sparksEffect.classList.remove('active');
+
+            console.log('🔄 Juego reiniciado. ¡A correr!');
+        }
+
+        // ============================================================
+        // EVENTOS - Con soporte para eventos táctiles
+        // ============================================================
+        track.addEventListener('click', function(e) {
+            if (track.classList.contains('disabled')) {
+                console.log('⛔ La pista está bloqueada. Reinicia para jugar de nuevo.');
+                return;
+            }
+            accelerate();
+        });
+
+        // Soporte táctil para iPhone
+        track.addEventListener('touchstart', function(e) {
+            if (track.classList.contains('disabled')) {
+                return;
+            }
+            // Prevenir doble ejecución en móviles
+            if (!e.defaultPrevented) {
+                accelerate();
+            }
+        }, { passive: true });
+
+        goBtn.addEventListener('click', function(e) {
+            if (isWinner) {
+                console.log('🏆 Ya ganaste! Presiona Reiniciar para jugar de nuevo.');
+                return;
+            }
+            accelerate();
+        });
+
+        resetBtn.addEventListener('click', resetGame);
+        showInviteBtn.addEventListener('click', showInvitation);
+
+        closeInvite.addEventListener('click', function(e) {
+            e.stopPropagation();
+            overlay.classList.remove('show');
+        });
+
+        overlay.addEventListener('click', function(e) {
+            if (e.target === overlay) {
+                overlay.classList.remove('show');
+            }
+        });
+
+        // ============================================================
+        // TECLADO
+        // ============================================================
+        document.addEventListener('keydown', function(e) {
+            if (overlay.classList.contains('show')) {
+                if (e.key === 'Escape') {
+                    overlay.classList.remove('show');
+                }
+                return;
+            }
+
+            if (e.key === ' ' || e.key === 'ArrowRight' || e.key === 'Enter') {
+                e.preventDefault();
+                if (isWinner) {
+                    console.log('🏆 Ya ganaste! Presiona R para reiniciar.');
+                    return;
+                }
+                accelerate();
+            }
+            if (e.key === 'r' || e.key === 'R') {
+                resetGame();
+            }
+            if ((e.key === 'v' || e.key === 'V') && isWinner) {
+                showInvitation();
+            }
+        });
+
+        // ============================================================
+        // EFECTO 3D EN EL AUTO (compatible con mouse y touch)
+        // ============================================================
+        track.addEventListener('mousemove', function(e) {
+            if (isWinner || isAnimating) return;
+            var rect = track.getBoundingClientRect();
+            var x = e.clientX - rect.left;
+            var centerX = rect.width / 2;
+            var rotateY = ((x - centerX) / centerX) * 10;
+            carBody.style.transform = 'scaleX(-1) rotate(' + rotateY + 'deg)';
+        });
+
+        track.addEventListener('mouseleave', function() {
+            if (!isAnimating && !isWinner) {
+                carBody.style.transform = 'scaleX(-1) rotate(0deg)';
+            }
+        });
+
+        // ============================================================
+        // INICIO
+        // ============================================================
+        updateCar();
+        console.log('🏎️ Hot Wheels Racing - ¡Compatible con todos los navegadores!');
+        console.log('📱 Compatible con iPhone, iPad, Android, Windows, Mac');
+        console.log('👆 Click en la pista o presiona ESPACIO para acelerar');
+        console.log('🔊 Audio compatible con iOS (se activa al primer toque)');
+        console.log('🔄 Presiona R para reiniciar');
+        console.log('🏁 ¡Al llegar a la meta, aparecerá un botón para ver la invitación!');
+        console.log('🎯 Presiona "Ver Invitación" o la tecla V para abrir la tarjeta');
+        console.log('💡 Con el modal abierto, SOLO ESC lo cierra.');
+    </script>
+
+</body>
+</html>
